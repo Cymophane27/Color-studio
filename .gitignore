@@ -1,0 +1,28 @@
+# Rust build output
+/target/
+
+# WebView2 runtime user data cache
+*.WebView2/
+
+# Compiled binaries & proprietary/runtime DLLs
+/ps_eye_studio.exe
+/WebView2Loader.dll
+/native/PSEyeVirtualCam64.dll
+/native/dlss/nvngx_dlss.dll
+/native/dlss/logs/
+
+# User captures & custom backgrounds (keep empty directories)
+/captures/*
+!/captures/.gitkeep
+/backgrounds/*
+!/backgrounds/.gitkeep
+
+# Local runtime state
+/presets/instance_port.txt
+/presets/last_state.json
+
+# Logs & OS junk
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

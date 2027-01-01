@@ -1,0 +1,9 @@
+LIBRARY PSEyeVirtualCam64
+EXPORTS
+    DllMain             PRIVATE
+    DllGetClassObject   PRIVATE
+    DllCanUnloadNow     PRIVATE
+    DllRegisterServer   PRIVATE
+    DllUnregisterServer PRIVATE
+    DllRegisterUser     PRIVATE
+    DllUnregisterUser   PRIVATE
