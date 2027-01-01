@@ -33,7 +33,7 @@
 - **Sandevistan**: *Cyberpunk: Edgerunners*-inspired 7-clone neon motion trail powered by a 16-frame GPU `TEXTURE_2D_ARRAY` ring buffer, AI silhouette mask, neon outline, and *Trail Length*, *Aura Glow*, and *Chroma Pulse* sliders.
 - **MOG**: High-contrast sculptural monochrome edit with dual micro-contrast boost, deep blacks, titanium-silver highlights, vignette, and subtle grain.
 - **Discipline**: Gritty cinematic bleach-bypass look with cool graphite shadows, bronze-amber highlights, boosted sharpness, and 35mm film grain.
-- **Full Preset Library & Studio Tools**: Cinema, Retro, Neon, B&W, and Art presets, instant preset search, custom user presets, Before/After split slider, Eyedropper (color / white balance), Freeze Frame, 2×2 Photo Booth Collage, PNG snapshots, and WebM video recording.
+- **Full Preset Library & Studio Tools**: Cinema, Retro, Neon, B&W, and Art presets, instant preset search, custom user presets, **live Russian / English (`RU` / `EN`) UI language switcher** (top-bar toggle & Camera tab selector), Before/After split slider, Eyedropper (color / white balance), Freeze Frame, 2×2 Photo Booth Collage, PNG snapshots, and WebM video recording.
 
 #### Photo & Animated GIF Backgrounds + Offline AI Cutout
 - Upload custom photos or **animated GIFs** (up to 40 MB, decoded natively via WebView2 `ImageDecoder` with automatic pause outside background mode and static fallback), or enable **Bokeh** background blur.
@@ -62,10 +62,10 @@
 | `src/dlss.rs` | Native D3D12 + official NVIDIA NGX DLSS pipeline |
 | `src/vcam.rs` | Shared-memory writer (`PSEyeColorStudioVcam`, `1280×720` slot) for the virtual camera |
 | `src/server.rs` | `axum` + `tokio` local HTTP server, binary WebSockets (`/ws/video`, `/ws/vcam`), REST API for cameras, backgrounds (incl. raw GIF), presets, and captures |
-| `src/main.rs` | Native `tao` + `wry` Edge WebView2 window, embedded OBS-style icon, single-instance mutex, and `--smoke-test` self-test mode |
+| `src/main.rs` | Native `tao` + `wry` Edge WebView2 window, embedded Chromatic Eye icon, single-instance mutex, and `--smoke-test` self-test mode |
 | `native/PSEyeVirtualCam.cpp` | 64-bit DirectShow virtual camera filter source (`PSEyeVirtualCam.def` exports) |
-| `web/` | Frontend UI (`index.html`, `style.css`), WebGL2 shaders (`shaders.js`), offline MediaPipe segmenter (`segmenter.js`), and app logic (`app.js`) |
-| `assets/` | OBS-style application icon (`app_icon.png`, `app_icon.ico`, `app.rc`) |
+| `web/` | Frontend UI (`index.html`, `style.css`), RU/EN i18n (`i18n.js`), WebGL2 shaders (`shaders.js`), offline MediaPipe segmenter (`segmenter.js`), and app logic (`app.js`) |
+| `assets/` | Redesigned **Chromatic Eye** squircle app icon (`app_icon.png`, `app_icon.ico`, `app.rc`) |
 
 ### Build & Setup (Windows x64)
 
@@ -135,7 +135,7 @@ native\dlss\nvngx_dlss.dll
 - **Сандевистан** (*Неон*): эффект *Cyberpunk: Edgerunners* с 7 разноцветными неоновыми клонами-шлейфами (16-кадровый кольцевой буфер `TEXTURE_2D_ARRAY` на GPU), ИИ-маской силуэта, неоновой обводкой и слайдерами *Длина шлейфа*, *Яркость ауры* и *Хромо-пульс*.
 - **Мог (MOG)** (*Ч/Б*): скульптурный высококонтрастный ч/б-эдит с двойным усилением микроконтраста, глубокими чёрными тенями, титаново-серебристыми светами, виньеткой и лёгкой фактурой.
 - **Дисциплина** (*Кино*): жёсткий кинематографичный bleach-bypass с холодными графитовыми тенями, бронзово-янтарными светами, усиленной резкостью и 35-мм зерном.
-- **Полная библиотека и инструменты студии**: категории *Кино*, *Ретро*, *Неон*, *Ч/Б*, *Арт*, мгновенный поиск по пресетам, пользовательские пресеты, шторка «До / После», пипетка (цвет / ББ), пауза кадра, коллаж 2×2, снимки PNG и запись видео WebM.
+- **Полная библиотека и инструменты студии**: категории *Кино*, *Ретро*, *Неон*, *Ч/Б*, *Арт*, мгновенный поиск по пресетам, пользовательские пресеты, **живой переключатель языка интерфейса (`RU` / `EN`)** в верхней панели и во вкладке «Камера», шторка «До / После», пипетка (цвет / ББ), пауза кадра, коллаж 2×2, снимки PNG и запись видео WebM.
 
 #### Свои фото и анимированные GIF на фон + офлайн ИИ-вырезка
 - Вкладка **«Фон»**: загрузка своих фотографий и **анимированных GIF** (до 40 МБ, нативное декодирование через WebView2 `ImageDecoder` с автоматической паузой вне режима фона и фоллбэком на статичное изображение), а также режим **Боке** (размытие фона).
@@ -164,10 +164,10 @@ native\dlss\nvngx_dlss.dll
 | `src/dlss.rs` | Нативный D3D12 + официальный NVIDIA NGX DLSS |
 | `src/vcam.rs` | Двойной буфер shared memory (`PSEyeColorStudioVcam`, слот `1280×720`) для виртуальной камеры |
 | `src/server.rs` | Локальный сервер `axum` + `tokio`, бинарные WebSocket (`/ws/video`, `/ws/vcam`), REST API фонов (включая raw GIF), пресетов и снимков |
-| `src/main.rs` | Нативное окно `tao` + `wry` (WebView2), встроенная иконка в духе OBS, защита от дубликатов окна и режим `--smoke-test` |
+| `src/main.rs` | Нативное окно `tao` + `wry` (WebView2), встроенная иконка Chromatic Eye, защита от дубликатов окна и режим `--smoke-test` |
 | `native/PSEyeVirtualCam.cpp` | Исходник 64-битного DirectShow-фильтра виртуальной камеры (`PSEyeVirtualCam.def`) |
-| `web/` | Интерфейс (`index.html`, `style.css`), шейдеры WebGL2 (`shaders.js`), офлайн MediaPipe (`segmenter.js`) и логика (`app.js`) |
-| `assets/` | Иконка приложения в духе OBS (`app_icon.png`, `app_icon.ico`, `app.rc`) |
+| `web/` | Интерфейс (`index.html`, `style.css`), локализация RU/EN (`i18n.js`), шейдеры WebGL2 (`shaders.js`), офлайн MediaPipe (`segmenter.js`) и логика (`app.js`) |
+| `assets/` | Обновлённая иконка приложения **Chromatic Eye** (`app_icon.png`, `app_icon.ico`, `app.rc`) |
 
 ### Сборка и запуск (Windows x64)
 

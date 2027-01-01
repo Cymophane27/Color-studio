@@ -187,7 +187,7 @@ input:focus-visible,
 .brand-ico {
   width: 19px;
   height: 19px;
-  border-radius: 50%;
+  border-radius: 5px;
   display: block;
 }
 
@@ -290,6 +290,15 @@ input:focus-visible,
 .btn-icon {
   width: 28px;
   padding: 0;
+}
+
+.btn-lang {
+  min-width: 34px;
+  padding: 0 7px;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  color: var(--text);
 }
 
 .control-group .btn {

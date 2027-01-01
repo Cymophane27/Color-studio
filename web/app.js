@@ -4,8 +4,10 @@
 
 (function () {
   const { PRESETS, PRESET_BY_ID, PRESET_CATEGORIES, ShaderRenderer } = window.PSEyeShaders;
+  const { t, getLang, setLang, applyDom, categoryLabel, presetName, modeLabel, translateServerText } = window.PSEyeI18n;
 
   const DEFAULT_PARAMS = {
+    lang: getLang(),
     preset_id: "original",
     intensity: 1.0,
     exposure: 0.0,
@@ -85,6 +87,10 @@
   let cameraFps = 0;
   let cameraBusy = false;
   let lastGoodStatus = { text: "", level: "ok" };
+  let lastVcamData = null;
+  let lastDlssData = null;
+  let lastModesList = [];
+  let lastAiState = { st: "idle", err: "" };
   let frameW = 640;
   let frameH = 480;
   let activeTab = "presets";
@@ -278,7 +284,7 @@
   } catch (err) {
     window.__psEyeGLReady = false;
     window.__psEyeGLError = String(err);
-    setStatus("Ошибка WebGL2: " + err.message, "err");
+    setStatus(t("status_webgl_err", { err: err.message }), "err");
   }
   const gifPlayer = new GifBackgroundPlayer(() => renderer);
 
@@ -344,13 +350,13 @@
     hudPill.classList.toggle("hidden", !showHud);
     if (!showHud) return;
     const spec = PRESET_BY_ID[params.preset_id];
-    const presetName = selectedUserPresetId
-      ? (userPresets.find((u) => u.id === selectedUserPresetId)?.name || spec?.name || "Пресет")
-      : (spec?.name || "Оригинал");
-    const parts = [`${frameW}×${frameH}`, `${cameraFps.toFixed(1)} FPS`, presetName];
+    const pName = selectedUserPresetId
+      ? (userPresets.find((u) => u.id === selectedUserPresetId)?.name || presetName(spec))
+      : presetName(spec);
+    const parts = [`${frameW}×${frameH}`, `${cameraFps.toFixed(1)} FPS`, pName];
     if (params.zoom > 1.02) parts.push(`${params.zoom.toFixed(1)}×`);
-    if (isDemo) parts.push("ДЕМО");
-    if (frozen) parts.push("ПАУЗА");
+    if (isDemo) parts.push(t("hud_demo"));
+    if (frozen) parts.push(t("hud_paused"));
     hudPill.textContent = parts.join("  •  ");
   }
 
@@ -366,14 +372,15 @@
   function createSlider(container, cfg) {
     const row = document.createElement("div");
     row.className = "slider-row";
-    row.title = "Двойной клик для сброса значения";
+    row.title = t("title_slider_dbl_short");
 
     const head = document.createElement("div");
     head.className = "slider-head";
     const lbl = document.createElement("label");
     const inputId = `sl_${cfg.key}`;
     lbl.htmlFor = inputId;
-    lbl.textContent = cfg.label;
+    const labelKey = `sl_${cfg.key}`;
+    lbl.textContent = t(labelKey);
     const val = document.createElement("span");
     val.className = "val-readout";
     head.append(lbl, val);
@@ -409,7 +416,7 @@
 
     row.append(head, input);
     container.appendChild(row);
-    sliderRefs[cfg.key] = { input, val, format };
+    sliderRefs[cfg.key] = { input, val, format, lbl, labelKey, row };
   }
 
   function buildSliders() {
@@ -490,23 +497,24 @@
   }
 
   function updateAiStatusBadge(st, err) {
+    lastAiState = { st, err: err || "" };
     const el = $("bgAiStatus");
     if (!el) return;
     if (st === "ready_gpu") {
-      el.textContent = "ИИ: GPU готов";
+      el.textContent = t("ai_gpu");
       el.className = "status-pill status-ok";
     } else if (st === "ready_cpu") {
-      el.textContent = "ИИ: CPU готов";
+      el.textContent = t("ai_cpu");
       el.className = "status-pill status-ok";
     } else if (st === "loading") {
-      el.textContent = "Загрузка ИИ...";
+      el.textContent = t("ai_loading");
       el.className = "status-pill status-warn";
     } else if (st === "error") {
-      el.textContent = "Ошибка ИИ";
+      el.textContent = t("ai_err");
       el.title = err || "";
       el.className = "status-pill status-err";
     } else {
-      el.textContent = "По запросу";
+      el.textContent = t("ai_idle");
       el.className = "status-pill status-warn";
     }
   }
@@ -570,8 +578,8 @@
     const icoBlur = `<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7" stroke-dasharray="2.5 3.5"/><circle cx="12" cy="12" r="10" stroke-opacity="0.45"/></svg>`;
     const icoX = `<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
 
-    host.appendChild(makeSpecial("none", icoNone, "Без фона"));
-    host.appendChild(makeSpecial("blur", icoBlur, "Боке"));
+    host.appendChild(makeSpecial("none", icoNone, t("bg_tile_none")));
+    host.appendChild(makeSpecial("blur", icoBlur, t("bg_tile_blur")));
 
     for (const bg of backgroundsList) {
       const tile = document.createElement("div");
@@ -580,7 +588,7 @@
       tile.setAttribute("role", "button");
       tile.setAttribute("tabindex", "0");
       tile.setAttribute("aria-pressed", String(isAct));
-      tile.setAttribute("aria-label", `Фон: ${bg.name}`);
+      tile.setAttribute("aria-label", t("bg_tile_aria", { name: bg.name }));
       tile.title = bg.name;
 
       const img = document.createElement("img");
@@ -606,8 +614,8 @@
       del.type = "button";
       del.className = "bg-del-btn";
       del.innerHTML = icoX;
-      del.title = "Удалить фото";
-      del.setAttribute("aria-label", `Удалить фон ${bg.name}`);
+      del.title = t("bg_del_title");
+      del.setAttribute("aria-label", t("bg_del_aria", { name: bg.name }));
       del.addEventListener("click", async (e) => {
         e.stopPropagation();
         try {
@@ -622,10 +630,10 @@
             ensureBgImageLoaded(params.bg_image);
             syncUI();
             scheduleSaveState();
-            showToast("Фон удалён");
+            showToast(t("toast_bg_deleted"));
           }
         } catch {
-          showToast("Ошибка удаления фона");
+          showToast(t("toast_bg_del_err"));
         }
       });
       tile.appendChild(del);
@@ -650,7 +658,7 @@
     if (backgroundsList.length === 0) {
       const hint = document.createElement("div");
       hint.className = "bg-empty-hint";
-      hint.textContent = "Нажмите «Добавить фото / GIF» или перетащите картинку сюда";
+      hint.textContent = t("bg_empty_hint");
       host.appendChild(hint);
     }
   }
@@ -678,7 +686,7 @@
           lastAdded = json.background;
         }
       } catch {
-        showToast(`Не удалось загрузить ${file.name}`);
+        showToast(t("toast_bg_upload_err", { name: file.name }));
       }
     }
     if (lastAdded) {
@@ -687,7 +695,7 @@
       ensureBgImageLoaded(lastAdded.filename);
       syncUI();
       scheduleSaveState();
-      showToast(`Фон добавлен: ${lastAdded.name}`);
+      showToast(t("toast_bg_added", { name: lastAdded.name }));
     }
   }
 
@@ -752,6 +760,52 @@
     updateHud();
   }
 
+  function applyLanguage(lang, opts = {}) {
+    const active = setLang(lang === "en" ? "en" : "ru");
+    params.lang = active;
+    applyDom(document);
+
+    const ls = $("langSelect");
+    if (ls) ls.value = active;
+
+    for (const ref of Object.values(sliderRefs)) {
+      if (ref.lbl && ref.labelKey) ref.lbl.textContent = t(ref.labelKey);
+      if (ref.row) ref.row.title = t("title_slider_dbl_short");
+    }
+
+    if (!(mediaRecorder && mediaRecorder.state === "recording")) {
+      const rLbl = $("btnRecordLbl");
+      if (rLbl) rLbl.textContent = t("btn_record");
+    }
+
+    if (cameraBusy) {
+      setStatus(t("status_busy"), "err");
+    } else if (lastGoodStatus.text) {
+      setStatus(translateServerText(lastGoodStatus.text), lastGoodStatus.level);
+    }
+
+    const demoOpt = cameraSelect.querySelector('option[value="__demo__"]');
+    if (demoOpt) demoOpt.textContent = t("demo_option");
+
+    if (lastModesList.length > 0 && modeSelect.options.length === lastModesList.length) {
+      for (let i = 0; i < lastModesList.length; i++) {
+        modeSelect.options[i].textContent = modeLabel(lastModesList[i].label);
+      }
+    }
+
+    updateAiStatusBadge(lastAiState.st, lastAiState.err);
+    if (lastVcamData) updateVcamUI(lastVcamData);
+    if (lastDlssData) updateDlssUI(lastDlssData);
+
+    renderCategoryChips();
+    renderPresetsGrid();
+    renderBackgroundGallery();
+    updateHud();
+
+    if (opts.persist !== false) scheduleSaveState();
+    if (!opts.silent) showToast(t("toast_lang"), 1800);
+  }
+
   function renderCategoryChips() {
     const host = $("categoryChips");
     host.innerHTML = "";
@@ -761,7 +815,7 @@
       const isAct = cat === activeCategory;
       btn.className = "chip-btn" + (isAct ? " active" : "");
       btn.setAttribute("aria-pressed", String(isAct));
-      btn.textContent = cat;
+      btn.textContent = categoryLabel(cat);
       btn.addEventListener("click", () => {
         activeCategory = cat;
         renderCategoryChips();
@@ -776,14 +830,23 @@
     grid.innerHTML = "";
     const q = presetQuery.trim().toLowerCase();
     const items = [];
+    const matchesQuery = (item, isUser) => {
+      const disp = presetName({ ...item, isUser }).toLowerCase();
+      const rawName = (item.name || "").toLowerCase();
+      const enName = (window.PSEyeI18n.PRESET_NAMES_EN[item.id] || "").toLowerCase();
+      const catRaw = (item.category || "").toLowerCase();
+      const catDisp = item.category ? categoryLabel(item.category).toLowerCase() : "";
+      const id = (item.id || "").toLowerCase();
+      return disp.includes(q) || rawName.includes(q) || enName.includes(q) || catRaw.includes(q) || catDisp.includes(q) || id.includes(q);
+    };
     if (q) {
       for (const p of PRESETS) {
-        if (p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.id.toLowerCase().includes(q)) {
+        if (matchesQuery(p, false)) {
           items.push({ ...p, isUser: false });
         }
       }
       for (const up of userPresets) {
-        if ((up.name || "").toLowerCase().includes(q)) {
+        if (matchesQuery(up, true)) {
           items.push({ ...up, isUser: true });
         }
       }
@@ -807,8 +870,8 @@
       empty.style.textAlign = "center";
       empty.style.padding = "18px 8px";
       empty.textContent = q
-        ? `По запросу «${presetQuery.trim()}» ничего не найдено.`
-        : "Пока нет сохранённых пресетов. Настройте цвет и нажмите «Сохранить пресет».";
+        ? t("empty_search", { q: presetQuery.trim() })
+        : t("empty_user_presets");
       grid.appendChild(empty);
       $("btnDeletePreset").disabled = true;
       return;
@@ -856,14 +919,14 @@
 
         const name = document.createElement("span");
         name.className = "preset-name";
-        name.textContent = item.name;
+        name.textContent = presetName(item);
 
         meta.append(dots, name);
         card.append(sw, meta);
       } else {
         const name = document.createElement("div");
         name.className = "preset-name";
-        name.textContent = item.name;
+        name.textContent = presetName(item);
 
         card.append(sw, name);
       }
@@ -871,6 +934,7 @@
         if (item.isUser) {
           selectedUserPresetId = item.id;
           const keepGeo = {
+            lang: params.lang,
             flip_h: params.flip_h,
             flip_v: params.flip_v,
             rotate: params.rotate,
@@ -880,7 +944,7 @@
           };
           params = { ...DEFAULT_PARAMS, ...(item.params || {}), ...keepGeo };
           syncUI();
-          showToast(`Пресет: ${item.name}`);
+          showToast(t("toast_preset", { name: item.name }));
         } else {
           selectedUserPresetId = null;
           params.preset_id = item.id;
@@ -1017,7 +1081,7 @@
     params.blue_gain = clampG(avg / Math.max(mb, 1));
     syncUI();
     scheduleSaveState();
-    showToast(`Авто ББ: R=${params.red_gain.toFixed(2)} G=${params.green_gain.toFixed(2)} B=${params.blue_gain.toFixed(2)}`);
+    showToast(t("toast_autowb", { r: params.red_gain.toFixed(2), g: params.green_gain.toFixed(2), b: params.blue_gain.toFixed(2) }));
   }
 
   function setSplitEnabled(on) {
@@ -1053,9 +1117,9 @@
         body: JSON.stringify({ dataUrl, kind: "single" }),
       });
       const json = await res.json();
-      if (json.ok) showToast(`Снимок сохранён: ${json.filename}`);
+      if (json.ok) showToast(t("toast_snap_saved", { name: json.filename }));
     } catch {
-      showToast("Ошибка сохранения снимка");
+      showToast(t("toast_snap_err"));
     }
     return dataUrl;
   }
@@ -1100,8 +1164,8 @@
       ctx.fillStyle = "#58A6FF";
       ctx.font = "bold 18px Segoe UI, sans-serif";
       ctx.textAlign = "center";
-      const presetName = PRESET_BY_ID[params.preset_id]?.name || "Custom";
-      ctx.fillText(`PS3 EYE COLOR STUDIO  •  ${presetName}`, out.width / 2, out.height - 16);
+      const pName = presetName(PRESET_BY_ID[params.preset_id]);
+      ctx.fillText(`PS3 EYE COLOR STUDIO  •  ${pName}`, out.width / 2, out.height - 16);
 
       const res = await fetch("/api/snapshot", {
         method: "POST",
@@ -1109,7 +1173,7 @@
         body: JSON.stringify({ dataUrl: out.toDataURL("image/png"), kind: "booth" }),
       });
       const json = await res.json();
-      if (json.ok) showToast(`Коллаж 2×2 сохранён: ${json.filename}`, 3000);
+      if (json.ok) showToast(t("toast_booth_saved", { name: json.filename }), 3000);
     } finally {
       countdownOverlay.classList.add("hidden");
       boothBusy = false;
@@ -1136,15 +1200,15 @@
         $("btnRecord").classList.remove("recording");
         $("btnRecord").setAttribute("aria-pressed", "false");
         const rLbl = $("btnRecordLbl");
-        if (rLbl) rLbl.textContent = "Запись";
+        if (rLbl) rLbl.textContent = t("btn_record");
         const blob = new Blob(recChunks, { type: "video/webm" });
         const dur = ((performance.now() - recStartMs) / 1000).toFixed(1);
         try {
           const res = await fetch("/api/video", { method: "POST", body: blob });
           const json = await res.json();
-          if (json.ok) showToast(`Видео сохранено: ${json.filename} (${dur} с)`, 3000);
+          if (json.ok) showToast(t("toast_vid_saved", { name: json.filename, dur }), 3000);
         } catch {
-          showToast("Ошибка сохранения видео");
+          showToast(t("toast_vid_err"));
         }
       };
       mediaRecorder.start(250);
@@ -1161,24 +1225,25 @@
         if (rLbl) rLbl.textContent = `${mm}:${ss}`;
       }, 250);
     } catch (err) {
-      showToast("Запись не поддерживается: " + err.message);
+      showToast(t("toast_rec_unsup", { err: err.message }));
     }
   }
 
   function updateVcamUI(vcam) {
     if (!vcam) return;
+    lastVcamData = vcam;
     vcamActive = !!vcam.active;
     btnVcam.classList.toggle("active", vcamActive);
     btnVcam.setAttribute("aria-pressed", String(vcamActive));
     vcamBadge.classList.toggle("hidden", !vcamActive);
     if (vcam.registeredSystem) {
-      vcamRegStatus.textContent = "✓ Система (все приложения)";
+      vcamRegStatus.textContent = t("vcam_sys");
       vcamRegStatus.className = "status-pill status-ok";
     } else if (vcam.registeredUser) {
-      vcamRegStatus.textContent = "✓ Для пользователя";
+      vcamRegStatus.textContent = t("vcam_user");
       vcamRegStatus.className = "status-pill status-ok";
     } else {
-      vcamRegStatus.textContent = "Не установлена";
+      vcamRegStatus.textContent = t("vcam_not_inst");
       vcamRegStatus.className = "status-pill status-err";
     }
   }
@@ -1250,12 +1315,12 @@
       updateVcamUI(json.vcam);
       if (vcamActive) {
         ensureVcamWs();
-        if (!silent) showToast("Вирт. камера «PS3 Eye Color Studio» включена", 2600);
+        if (!silent) showToast(t("toast_vcam_on"), 2600);
       } else if (!silent) {
-        showToast("Виртуальная камера остановлена");
+        showToast(t("toast_vcam_off"));
       }
     } catch {
-      if (!silent) showToast("Ошибка управления вирт. камерой");
+      if (!silent) showToast(t("toast_vcam_err"));
     }
   }
 
@@ -1263,6 +1328,7 @@
 
   function updateDlssUI(dlss) {
     if (!dlss) return;
+    lastDlssData = dlss;
     dlssInfo = dlss;
     params.dlss_mode = dlss.mode || "off";
     const active = params.dlss_mode !== "off";
@@ -1273,21 +1339,19 @@
     if (dlssGpuName) dlssGpuName.textContent = dlss.gpuName || "NVIDIA RTX";
     if (active && dlss.srReady) {
       const tag = params.dlss_mode === "upscale2x" ? "DLSS 2×" : "DLAA";
-      const msTxt = dlss.lastMs > 0 ? ` · ${dlss.lastMs.toFixed(1)} мс` : "";
+      const msTxt = dlss.lastMs > 0 ? ` · ${dlss.lastMs.toFixed(1)} ${t("ms_unit")}` : "";
       dlssBadge.textContent = `${tag}${msTxt}`;
-      dlssStatusPill.textContent = `${tag} активен${msTxt}`;
+      dlssStatusPill.textContent = t("dlss_active", { tag, ms: msTxt });
       dlssStatusPill.className = "status-pill status-ok";
     } else if (!dlss.srReady) {
-      dlssStatusPill.textContent = "Недоступен";
+      dlssStatusPill.textContent = t("dlss_unavail");
       dlssStatusPill.className = "status-pill status-err";
     } else {
-      dlssStatusPill.textContent = "Выкл (готов)";
+      dlssStatusPill.textContent = t("dlss_off_ready");
       dlssStatusPill.className = "status-pill status-warn";
     }
     if (dlssNote) {
-      dlssNote.innerHTML = dlss.nrReady
-        ? "✓ <b>DLSS 5 Neural Rendering (Feature 18)</b> доступен через официальный NGX."
-        : "✓ Официальный <b>NVIDIA DLSS (nvngx_dlss.dll)</b> готов на вашей RTX.<br>DLSS 5 (Feature 18) закрыт в официальном <b>_nvngx.dll</b> — ниже доступны GPU-слайдеры <b>RTX Neural Enhance</b>.";
+      dlssNote.innerHTML = dlss.nrReady ? t("dlss_note_nr") : t("dlss_note_rtx");
     }
   }
 
@@ -1301,17 +1365,17 @@
       const json = await res.json();
       updateDlssUI(json.dlss);
       if (!silent) {
-        const names = { off: "DLSS выключен", dlaa: "NVIDIA DLSS DLAA (1×) включён", upscale2x: "NVIDIA DLSS 2× HD (1280×960) включён" };
-        showToast(names[mode] || "DLSS обновлён", 2600);
+        const names = { off: t("toast_dlss_off"), dlaa: t("toast_dlss_dlaa"), upscale2x: t("toast_dlss_2x") };
+        showToast(names[mode] || t("toast_dlss_upd"), 2600);
       }
     } catch {
-      if (!silent) showToast("Ошибка переключения DLSS");
+      if (!silent) showToast(t("toast_dlss_err"));
     }
   }
 
   function applyStatusPayload(data) {
     lastGoodStatus = { text: data.statusText, level: data.statusLevel };
-    setStatus(data.statusText, data.statusLevel);
+    setStatus(translateServerText(data.statusText), data.statusLevel);
     isDemo = !!data.isDemo;
     cameraSelect.innerHTML = "";
     for (const dev of data.devices || []) {
@@ -1322,15 +1386,18 @@
     }
     const demoOpt = document.createElement("option");
     demoOpt.value = "__demo__";
-    demoOpt.textContent = "Демо-режим (тестовая сцена)";
+    demoOpt.textContent = t("demo_option");
     cameraSelect.appendChild(demoOpt);
     cameraSelect.value = data.currentDevice || "__demo__";
 
+    if (data.modes && data.modes.length > 0) {
+      lastModesList = data.modes;
+    }
     if (modeSelect.options.length === 0) {
-      for (const m of data.modes || []) {
+      for (const m of lastModesList) {
         const opt = document.createElement("option");
         opt.value = m.id;
-        opt.textContent = m.label;
+        opt.textContent = modeLabel(m.label);
         modeSelect.appendChild(opt);
       }
     }
@@ -1363,9 +1430,9 @@
       if (isBusy !== cameraBusy) {
         cameraBusy = isBusy;
         if (isBusy) {
-          setStatus("Камера занята (проверьте OBS / дубли)", "err");
+          setStatus(t("status_busy"), "err");
         } else if (lastGoodStatus.text) {
-          setStatus(lastGoodStatus.text, lastGoodStatus.level);
+          setStatus(translateServerText(lastGoodStatus.text), lastGoodStatus.level);
         }
       }
       dlssBadge.classList.toggle("hidden", !dlssFrame && params.dlss_mode === "off");
@@ -1484,7 +1551,7 @@
         body: JSON.stringify({ device: "__refresh__" }),
       });
       applyStatusPayload(await res.json());
-      showToast("Камера переподключена");
+      showToast(t("toast_cam_reconn"));
     });
 
     // Top actions
@@ -1505,10 +1572,22 @@
       selectedUserPresetId = null;
       params.preset_id = pick.id;
       syncUI();
-      showToast(`Случайный фильтр: ${pick.name}`);
+      showToast(t("toast_rand", { name: presetName(pick) }));
       scheduleSaveState();
     });
     $("btnFolder").addEventListener("click", () => fetch("/api/open_captures", { method: "POST" }));
+    const btnLang = $("btnLang");
+    if (btnLang) {
+      btnLang.addEventListener("click", () => {
+        applyLanguage(getLang() === "ru" ? "en" : "ru");
+      });
+    }
+    const langSelect = $("langSelect");
+    if (langSelect) {
+      langSelect.addEventListener("change", (e) => {
+        applyLanguage(e.target.value);
+      });
+    }
 
     // Bottom bar
     $("slIntensity").addEventListener("input", (e) => {
@@ -1542,21 +1621,22 @@
     });
     $("btnResetAll").addEventListener("click", () => {
       selectedUserPresetId = null;
-      params = { ...DEFAULT_PARAMS };
+      const keepLang = params.lang;
+      params = { ...DEFAULT_PARAMS, lang: keepLang };
       syncUI();
       scheduleSaveState();
-      showToast("Все настройки сброшены");
+      showToast(t("toast_reset_all"));
     });
 
     // Color & FX tab controls
     $("btnAutoWB").addEventListener("click", applyAutoWB);
     $("btnPointWB").addEventListener("click", () => {
       setEyedropper(true, "wb");
-      showToast("Кликните по белому/серому объекту в кадре", 2800);
+      showToast(t("toast_pick_wb"), 2800);
     });
     $("btnPickPop").addEventListener("click", () => {
       setEyedropper(true, "selective");
-      showToast("Кликните по объекту для выбора цвета", 2800);
+      showToast(t("toast_pick_pop"), 2800);
     });
     $("chkSelective").addEventListener("change", (e) => { params.selective_enabled = e.target.checked; scheduleSaveState(); });
     $("chkInvert").addEventListener("change", (e) => { params.invert = e.target.checked; scheduleSaveState(); });
@@ -1595,7 +1675,7 @@
     });
     $("btnPickChroma").addEventListener("click", () => {
       setEyedropper(true, "chroma");
-      showToast("Кликните по цвету фона в кадре", 2600);
+      showToast(t("toast_pick_chroma"), 2600);
     });
     $("btnBgUpload").addEventListener("click", () => $("bgFileInput").click());
     $("bgFileInput").addEventListener("change", async (e) => {
@@ -1607,14 +1687,14 @@
       try {
         backgroundsList = await (await fetch("/api/backgrounds")).json();
         renderBackgroundGallery();
-        showToast("Галерея фонов обновлена");
+        showToast(t("toast_bg_refreshed"));
       } catch {}
     });
     $("btnCaptureRefBg").addEventListener("click", async () => {
       if (bgCaptureBusy || !renderer || !renderer.hasFrame) return;
       bgCaptureBusy = true;
       try {
-        showToast("Выйдите из кадра...", 1200);
+        showToast(t("toast_step_out"), 1200);
         for (let c = 3; c >= 1; c--) {
           countdownOverlay.textContent = String(c);
           countdownOverlay.classList.remove("hidden");
@@ -1623,7 +1703,7 @@
         countdownOverlay.classList.add("hidden");
         if (renderer.captureRefBackground(params)) {
           triggerFlash();
-          showToast("Пустой фон запомнен", 2400);
+          showToast(t("toast_ref_saved"), 2400);
         }
       } finally {
         bgCaptureBusy = false;
@@ -1653,7 +1733,7 @@
       });
       syncUI();
       scheduleSaveState();
-      showToast("Цветокоррекция сброшена");
+      showToast(t("toast_reset_color"));
     });
     $("btnResetFX").addEventListener("click", () => {
       Object.assign(params, {
@@ -1663,7 +1743,7 @@
       });
       syncUI();
       scheduleSaveState();
-      showToast("Эффекты сброшены");
+      showToast(t("toast_reset_fx"));
     });
 
     // Camera/Studio overlays
@@ -1685,7 +1765,7 @@
       });
       const json = await res.json();
       updateVcamUI(json.vcam);
-      showToast(json.message || "Готово", 3600);
+      showToast(translateServerText(json.message) || t("toast_done"), 3600);
       setTimeout(async () => {
         const st = await (await fetch("/api/vcam/status")).json();
         updateVcamUI(st);
@@ -1694,7 +1774,7 @@
     $("btnVcamRefresh").addEventListener("click", async () => {
       const st = await (await fetch("/api/vcam/status")).json();
       updateVcamUI(st);
-      showToast("Статус обновлён");
+      showToast(t("toast_status_upd"));
     });
     $("btnVcamUninstall").addEventListener("click", async () => {
       await setVcamActive(false, true);
@@ -1705,7 +1785,7 @@
       });
       const json = await res.json();
       updateVcamUI(json.vcam);
-      showToast(json.message || "Камера удалена", 2800);
+      showToast(translateServerText(json.message) || t("toast_cam_removed"), 2800);
     });
 
     // Save/Delete user preset modal
@@ -1731,7 +1811,7 @@
         userPresets = json.userPresets || [];
         selectedUserPresetId = json.preset.id;
         renderPresetsGrid();
-        showToast(`Сохранён пресет «${name}»`);
+        showToast(t("toast_preset_saved", { name }));
       }
       modal.classList.add("hidden");
     });
@@ -1747,7 +1827,7 @@
         userPresets = json.userPresets || [];
         selectedUserPresetId = null;
         renderPresetsGrid();
-        showToast("Пресет удалён");
+        showToast(t("toast_preset_deleted"));
       }
     });
 
@@ -1765,18 +1845,18 @@
           params.red_gain = clampG(avg / Math.max(r, 8));
           params.green_gain = clampG(avg / Math.max(g, 8));
           params.blue_gain = clampG(avg / Math.max(b, 8));
-          showToast(`ББ: R=${params.red_gain.toFixed(2)} G=${params.green_gain.toFixed(2)} B=${params.blue_gain.toFixed(2)}`);
+          showToast(t("toast_wb_point", { r: params.red_gain.toFixed(2), g: params.green_gain.toFixed(2), b: params.blue_gain.toFixed(2) }));
         } else if (eyedropperTarget === "chroma") {
           const hex = `#${[r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
           params.bg_chroma_color = hex;
           params.bg_cutout = "chroma";
           if (params.bg_mode === "none") params.bg_mode = backgroundsList.length > 0 ? "image" : "blur";
-          showToast(`Ключевой цвет фона: ${hex.toUpperCase()}`);
+          showToast(t("toast_chroma_key", { hex: hex.toUpperCase() }));
         } else {
           const [h] = rgbToHsv(r, g, b);
           params.selective_hue = Math.round(h) % 360;
           params.selective_enabled = true;
-          showToast(`Выбран тон ${params.selective_hue}°`);
+          showToast(t("toast_hue_picked", { h: params.selective_hue }));
         }
         setEyedropper(false);
         syncUI();
@@ -1848,7 +1928,7 @@
       segmenter = new window.PSEyeSegmenter(updateAiStatusBadge);
     }
     buildSliders();
-    renderCategoryChips();
+    applyLanguage(getLang(), { persist: false, silent: true });
     wireEvents();
     try {
       const res = await fetch("/api/init");
@@ -1858,12 +1938,17 @@
       if (data.lastState && typeof data.lastState === "object") {
         params = { ...DEFAULT_PARAMS, ...data.lastState };
       }
+      if (params.lang === "ru" || params.lang === "en") {
+        applyLanguage(params.lang, { persist: false, silent: true });
+      }
       applyStatusPayload(data);
     } catch (err) {
-      setStatus("Ошибка связи с сервером", "err");
+      setStatus(t("status_server_err"), "err");
     }
 
+    window.__psEyeSetLang = (lang) => applyLanguage(lang, { persist: false, silent: true });
     window.__psEyeDebug = () => ({
+      lang: params.lang,
       preset: params.preset_id,
       bgMode: params.bg_mode,
       bgCutout: params.bg_cutout,

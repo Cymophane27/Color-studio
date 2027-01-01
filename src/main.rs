@@ -146,7 +146,7 @@ fn main() {
 
     let (win_w, win_h) = if smoke_out.is_some() { (1280.0, 760.0) } else { (1380.0, 800.0) };
     let window = WindowBuilder::new()
-        .with_title("PS3 Eye Color Studio — Цветовые фильтры в реальном времени")
+        .with_title("PS3 Eye Color Studio")
         .with_window_icon(window_icon)
         .with_inner_size(LogicalSize::new(win_w, win_h))
         .with_min_inner_size(LogicalSize::new(1100.0, 660.0))
@@ -333,6 +333,29 @@ fn main() {
       await sleep(600);
       const gs = stats();
       report.gradSynth = { avgLuma: gs.avgLuma, hud: gs.hud, glError: gs.glError };
+
+      // Test RU / EN language switcher
+      window.__psEyeSetLang('en');
+      await sleep(150);
+      const enSnap = (document.getElementById('btnSnap') || {}).textContent.trim();
+      const enTab = (document.querySelector('.tab-btn') || {}).textContent.trim();
+      const enBtn = (document.getElementById('btnLang') || {}).textContent.trim();
+      const enClipped = stats().clipped;
+      const enOk = document.documentElement.lang === 'en' && enSnap.includes('Snap') && enTab.includes('Filters') && enBtn === 'EN' && enClipped.length === 0;
+
+      window.__psEyeSetLang('ru');
+      await sleep(150);
+      const ruSnap = (document.getElementById('btnSnap') || {}).textContent.trim();
+      const ruTab = (document.querySelector('.tab-btn') || {}).textContent.trim();
+      const ruBtn = (document.getElementById('btnLang') || {}).textContent.trim();
+      const ruClipped = stats().clipped;
+      const ruOk = document.documentElement.lang === 'ru' && ruSnap.includes('Снимок') && ruTab.includes('Фильтры') && ruBtn === 'RU' && ruClipped.length === 0;
+
+      report.langCheck = {
+        ok: enOk && ruOk,
+        en: { ok: enOk, lang: 'en', snap: enSnap, tab: enTab, btn: enBtn, clipped: enClipped },
+        ru: { ok: ruOk, lang: 'ru', snap: ruSnap, tab: ruTab, btn: ruBtn, clipped: ruClipped }
+      };
     } catch (e) {
       report.error = String(e);
     }

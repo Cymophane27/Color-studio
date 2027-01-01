@@ -16,53 +16,54 @@
           <img src="/favicon.png" class="brand-ico" alt="" aria-hidden="true" />
           <span>PS3 EYE</span>
         </div>
-        <div id="statusPill" class="status-pill status-warn" role="status" aria-live="polite">Запуск...</div>
-        <div class="control-group" aria-label="Источник камеры">
-          <select id="cameraSelect" class="select-ctrl" title="Выбор камеры" aria-label="Выбор камеры"></select>
-          <button id="btnRefresh" class="btn btn-icon" type="button" title="Обновить список и переподключить камеру" aria-label="Обновить список камер">
+        <div id="statusPill" class="status-pill status-warn" role="status" aria-live="polite" data-i18n="status_starting">Запуск...</div>
+        <div class="control-group" aria-label="Источник камеры" data-i18n-aria="aria_cam_source">
+          <select id="cameraSelect" class="select-ctrl" title="Выбор камеры" aria-label="Выбор камеры" data-i18n-title="title_cam_select" data-i18n-aria="title_cam_select"></select>
+          <button id="btnRefresh" class="btn btn-icon" type="button" title="Обновить список и переподключить камеру" aria-label="Обновить список камер" data-i18n-title="title_refresh_cam" data-i18n-aria="aria_refresh_cam">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
           </button>
-          <select id="modeSelect" class="select-ctrl select-mode" title="Разрешение и частота кадров" aria-label="Разрешение и частота кадров"></select>
+          <select id="modeSelect" class="select-ctrl select-mode" title="Разрешение и частота кадров" aria-label="Разрешение и частота кадров" data-i18n-title="title_mode_select" data-i18n-aria="title_mode_select"></select>
         </div>
       </div>
 
       <div class="top-right">
-        <div class="control-group" aria-label="Захват и трансляция">
-          <button id="btnSnap" class="btn btn-primary" type="button" title="Сохранить PNG-снимок (Space / F12)">
+        <div class="control-group" aria-label="Захват и трансляция" data-i18n-aria="aria_capture_group">
+          <button id="btnSnap" class="btn btn-primary" type="button" title="Сохранить PNG-снимок (Space / F12)" data-i18n-title="title_snap">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-            <span>Снимок</span>
+            <span data-i18n="btn_snap">Снимок</span>
           </button>
-          <button id="btnBooth" class="btn" type="button" title="Серия из 4 фото в коллаж 2×2 (B)">
+          <button id="btnBooth" class="btn" type="button" title="Серия из 4 фото в коллаж 2×2 (B)" data-i18n-title="title_booth">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
             <span>2×2</span>
           </button>
-          <button id="btnRecord" class="btn btn-record" type="button" title="Записать видео WebM (R)" aria-pressed="false">
+          <button id="btnRecord" class="btn btn-record" type="button" title="Записать видео WebM (R)" aria-pressed="false" data-i18n-title="title_record">
             <span class="rec-dot" aria-hidden="true"></span>
-            <span id="btnRecordLbl">Запись</span>
+            <span id="btnRecordLbl" data-i18n="btn_record">Запись</span>
           </button>
-          <button id="btnVcam" class="btn btn-vcam" type="button" title="Транслировать в нативную камеру «PS3 Eye Color Studio» без OBS (V)" aria-pressed="false">
+          <button id="btnVcam" class="btn btn-vcam" type="button" title="Транслировать в нативную камеру «PS3 Eye Color Studio» без OBS (V)" aria-pressed="false" data-i18n-title="title_vcam">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"/></svg>
             <span>VCam</span>
           </button>
-          <button id="btnDlss" class="btn btn-dlss" type="button" title="Включить / переключить NVIDIA DLSS на RTX 5060 Ti" aria-pressed="false">
+          <button id="btnDlss" class="btn btn-dlss" type="button" title="Включить / переключить NVIDIA DLSS на RTX" aria-pressed="false" data-i18n-title="title_dlss">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             <span>DLSS</span>
           </button>
         </div>
 
-        <div class="control-group" aria-label="Инструменты превью">
-          <button id="btnSplit" class="btn btn-toggle btn-icon" type="button" title="Шторка сравнения До / После (C)" aria-label="Сравнение До и После" aria-pressed="false">
+        <div class="control-group" aria-label="Инструменты превью" data-i18n-aria="aria_preview_tools">
+          <button id="btnSplit" class="btn btn-toggle btn-icon" type="button" title="Шторка сравнения До / После (C)" aria-label="Сравнение До и После" aria-pressed="false" data-i18n-title="title_split" data-i18n-aria="aria_split">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="7" y1="9" x2="7" y2="15"/></svg>
           </button>
-          <button id="btnEyedrop" class="btn btn-toggle btn-icon" type="button" title="Пипетка выбора цвета (I)" aria-label="Пипетка выбора цвета" aria-pressed="false">
+          <button id="btnEyedrop" class="btn btn-toggle btn-icon" type="button" title="Пипетка выбора цвета (I)" aria-label="Пипетка выбора цвета" aria-pressed="false" data-i18n-title="title_eyedrop" data-i18n-aria="aria_eyedrop">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>
           </button>
-          <button id="btnRandom" class="btn btn-icon" type="button" title="Случайный фильтр" aria-label="Случайный фильтр">
+          <button id="btnRandom" class="btn btn-icon" type="button" title="Случайный фильтр" aria-label="Случайный фильтр" data-i18n-title="title_random" data-i18n-aria="title_random">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg>
           </button>
-          <button id="btnFolder" class="btn btn-icon" type="button" title="Открыть папку captures" aria-label="Открыть папку со снимками">
+          <button id="btnFolder" class="btn btn-icon" type="button" title="Открыть папку captures" aria-label="Открыть папку со снимками" data-i18n-title="title_folder" data-i18n-aria="aria_folder">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
           </button>
+          <button id="btnLang" class="btn btn-lang" type="button" aria-label="Сменить язык (RU / EN)" title="Язык: Русский (нажмите для English)" data-i18n="btn_lang_code" data-i18n-title="title_lang_btn" data-i18n-aria="aria_lang_btn">RU</button>
         </div>
       </div>
     </header>
@@ -70,7 +71,7 @@
     <!-- Main Workspace -->
     <div class="workspace">
       <!-- Center Preview Stage -->
-      <section class="stage-col" aria-label="Предпросмотр камеры">
+      <section class="stage-col" aria-label="Предпросмотр камеры" data-i18n-aria="aria_stage">
         <div id="stageWrap" class="stage-wrap">
           <div id="canvasFrame" class="canvas-frame">
             <canvas id="glCanvas" width="640" height="480"></canvas>
@@ -84,8 +85,8 @@
                 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18-6-6 6-6"/><path d="m15 6 6 6-6 6"/></svg>
               </div>
             </div>
-            <div id="splitLblLeft" class="split-corner left hidden">ОРИГИНАЛ</div>
-            <div id="splitLblRight" class="split-corner right hidden">ФИЛЬТР</div>
+            <div id="splitLblLeft" class="split-corner left hidden" data-i18n="split_left">ОРИГИНАЛ</div>
+            <div id="splitLblRight" class="split-corner right hidden" data-i18n="split_right">ФИЛЬТР</div>
 
             <!-- HUD Pills -->
             <div id="hudPill" class="hud-pill">640×480  •  0.0 FPS  •  Оригинал</div>
@@ -114,66 +115,66 @@
 
         <!-- Bottom Quick Transport Bar -->
         <footer class="bottom-bar">
-          <div class="quick-slider" title="Двойной клик по ползунку сбрасывает значение">
+          <div class="quick-slider" title="Двойной клик по ползунку сбрасывает значение" data-i18n-title="title_slider_dbl">
             <div class="qs-head">
-              <label for="slIntensity">Сила фильтра</label>
+              <label for="slIntensity" data-i18n="lbl_intensity">Сила фильтра</label>
               <span id="valIntensity" class="val-readout">100%</span>
             </div>
             <input id="slIntensity" type="range" min="0" max="100" step="1" value="100" data-default="100" />
           </div>
           <div class="vsep"></div>
-          <button id="btnFlipH" class="btn btn-toggle" type="button" title="Зеркало по горизонтали (M)" aria-pressed="false">
+          <button id="btnFlipH" class="btn btn-toggle" type="button" title="Зеркало по горизонтали (M)" aria-pressed="false" data-i18n-title="title_flip_h">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
-            <span>Зеркало</span>
+            <span data-i18n="btn_flip_h">Зеркало</span>
           </button>
-          <button id="btnFlipV" class="btn btn-toggle btn-icon" type="button" title="Отразить по вертикали" aria-label="Отразить по вертикали" aria-pressed="false">
+          <button id="btnFlipV" class="btn btn-toggle btn-icon" type="button" title="Отразить по вертикали" aria-label="Отразить по вертикали" aria-pressed="false" data-i18n-title="title_flip_v" data-i18n-aria="title_flip_v">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>
           </button>
-          <button id="btnRotate" class="btn" type="button" title="Повернуть на 90°">
+          <button id="btnRotate" class="btn" type="button" title="Повернуть на 90°" data-i18n-title="title_rotate">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
             <span>90°</span>
           </button>
-          <div class="quick-slider quick-zoom" title="Двойной клик по ползунку сбрасывает значение">
+          <div class="quick-slider quick-zoom" title="Двойной клик по ползунку сбрасывает значение" data-i18n-title="title_slider_dbl">
             <div class="qs-head">
-              <label for="slZoom">Зум</label>
+              <label for="slZoom" data-i18n="lbl_zoom">Зум</label>
               <span id="valZoom" class="val-readout">1.0×</span>
             </div>
             <input id="slZoom" type="range" min="1.0" max="3.0" step="0.1" value="1.0" data-default="1.0" />
           </div>
           <div class="spacer"></div>
-          <button id="btnFreeze" class="btn btn-toggle" type="button" title="Заморозить кадр (F)" aria-pressed="false">
+          <button id="btnFreeze" class="btn btn-toggle" type="button" title="Заморозить кадр (F)" aria-pressed="false" data-i18n-title="title_freeze">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
-            <span>Пауза</span>
+            <span data-i18n="btn_freeze">Пауза</span>
           </button>
-          <button id="btnResetAll" class="btn" type="button" title="Сбросить все настройки (0)">
+          <button id="btnResetAll" class="btn" type="button" title="Сбросить все настройки (0)" data-i18n-title="title_reset_all">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-            <span>Сброс</span>
+            <span data-i18n="btn_reset_all">Сброс</span>
           </button>
         </footer>
       </section>
 
       <!-- Right Studio Inspector Panel -->
-      <aside class="inspector" aria-label="Панель настроек">
-        <nav class="tabs-bar" role="tablist" aria-label="Разделы настроек">
+      <aside class="inspector" aria-label="Панель настроек" data-i18n-aria="aria_inspector">
+        <nav class="tabs-bar" role="tablist" aria-label="Разделы настроек" data-i18n-aria="aria_tabs">
           <button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="tab-presets" data-tab="presets">
             <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
-            <span>Фильтры</span>
+            <span data-i18n="tab_presets">Фильтры</span>
           </button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-color" data-tab="color">
             <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 12 20 8"/></svg>
-            <span>Цвет</span>
+            <span data-i18n="tab_color">Цвет</span>
           </button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-bg" data-tab="bg">
             <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-            <span>Фон</span>
+            <span data-i18n="tab_bg">Фон</span>
           </button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-fx" data-tab="fx">
             <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>
-            <span>Эффекты</span>
+            <span data-i18n="tab_fx">Эффекты</span>
           </button>
           <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-camera" data-tab="camera">
             <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
-            <span>Камера</span>
+            <span data-i18n="tab_camera">Камера</span>
           </button>
         </nav>
 
@@ -182,21 +183,21 @@
           <div class="pane-fixed">
             <div class="search-wrap">
               <svg class="ico search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input id="presetSearch" class="search-input" type="search" placeholder="Поиск фильтра..." aria-label="Поиск фильтра" autocomplete="off" />
-              <button id="btnClearSearch" class="search-clear hidden" type="button" aria-label="Очистить поиск">
+              <input id="presetSearch" class="search-input" type="search" placeholder="Поиск фильтра..." aria-label="Поиск фильтра" autocomplete="off" data-i18n-placeholder="ph_search" data-i18n-aria="aria_search" />
+              <button id="btnClearSearch" class="search-clear hidden" type="button" aria-label="Очистить поиск" data-i18n-aria="aria_clear_search">
                 <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
               </button>
             </div>
-            <div id="categoryChips" class="chip-grid" role="group" aria-label="Категории фильтров"></div>
+            <div id="categoryChips" class="chip-grid" role="group" aria-label="Категории фильтров" data-i18n-aria="aria_cat_chips"></div>
             <div id="duotoneCard" class="card duotone-card hidden">
-              <span class="card-inline-label">Цвета дуотона:</span>
+              <span class="card-inline-label" data-i18n="lbl_duotone_colors">Цвета дуотона:</span>
               <div class="duotone-pickers">
                 <label class="color-chip">
-                  <span>Тени</span>
+                  <span data-i18n="lbl_shadows">Тени</span>
                   <input id="dtDark" type="color" value="#14145a" />
                 </label>
                 <label class="color-chip">
-                  <span>Света</span>
+                  <span data-i18n="lbl_highlights">Света</span>
                   <input id="dtLight" type="color" value="#ffc341" />
                 </label>
               </div>
@@ -205,9 +206,9 @@
               <div class="sande-head">
                 <span class="sande-title">
                   <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                  САНДЕВИСТАН
+                  <span data-i18n="sande_title">САНДЕВИСТАН</span>
                 </span>
-                <span class="sande-sub">7 хромо-клонов</span>
+                <span class="sande-sub" data-i18n="sande_sub">7 хромо-клонов</span>
               </div>
               <div id="slidersSandevistan" class="sliders-stack"></div>
             </div>
@@ -218,9 +219,9 @@
           <div class="pane-footer">
             <button id="btnSavePreset" class="btn btn-primary grow" type="button">
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <span>Сохранить пресет</span>
+              <span data-i18n="btn_save_preset">Сохранить пресет</span>
             </button>
-            <button id="btnDeletePreset" class="btn" type="button" disabled>Удалить</button>
+            <button id="btnDeletePreset" class="btn" type="button" disabled data-i18n="btn_delete">Удалить</button>
           </div>
         </div>
 
@@ -228,42 +229,42 @@
         <div id="tab-color" class="tab-pane" role="tabpanel">
           <div class="pane-scroll">
             <div class="hist-wrap">
-              <canvas id="histCanvas" width="336" height="86" aria-label="Гистограмма RGB"></canvas>
+              <canvas id="histCanvas" width="336" height="86" aria-label="Гистограмма RGB" data-i18n-aria="aria_hist"></canvas>
             </div>
             <div class="row-2">
-              <button id="btnAutoWB" class="btn grow" type="button" title="Автоматический баланс белого по кадру">Авто ББ</button>
-              <button id="btnPointWB" class="btn grow" type="button" title="Кликните по белому/серому в кадре">ББ пипеткой</button>
+              <button id="btnAutoWB" class="btn grow" type="button" title="Автоматический баланс белого по кадру" data-i18n="btn_auto_wb" data-i18n-title="title_auto_wb">Авто ББ</button>
+              <button id="btnPointWB" class="btn grow" type="button" title="Кликните по белому/серому в кадре" data-i18n="btn_point_wb" data-i18n-title="title_point_wb">ББ пипеткой</button>
             </div>
 
-            <div class="section-title">Экспозиция и тон</div>
+            <div class="section-title" data-i18n="sec_exposure">Экспозиция и тон</div>
             <div id="slidersBasic" class="sliders-stack"></div>
 
             <div class="hsep"></div>
-            <div class="section-title">Цветовой баланс</div>
+            <div class="section-title" data-i18n="sec_balance">Цветовой баланс</div>
             <div id="slidersBalance" class="sliders-stack"></div>
 
             <div class="hsep"></div>
-            <div class="section-title">Каналы RGB</div>
+            <div class="section-title" data-i18n="sec_rgb">Каналы RGB</div>
             <div id="slidersRGB" class="sliders-stack"></div>
 
             <div class="hsep"></div>
-            <div class="section-title">Выборочный цвет (Color Pop)</div>
+            <div class="section-title" data-i18n="sec_selective">Выборочный цвет (Color Pop)</div>
             <div class="card">
               <div class="pop-head">
                 <label class="chk-label">
                   <input id="chkSelective" type="checkbox" />
-                  <span>Оставить только один цвет</span>
+                  <span data-i18n="chk_selective">Оставить только один цвет</span>
                 </label>
                 <span id="popSwatch" class="pop-swatch" aria-hidden="true"></span>
               </div>
               <div id="slidersSelective" class="sliders-stack"></div>
               <button id="btnPickPop" class="btn full-w" type="button">
                 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>
-                <span>Выбрать цвет в кадре</span>
+                <span data-i18n="btn_pick_pop">Выбрать цвет в кадре</span>
               </button>
             </div>
 
-            <button id="btnResetColor" class="btn full-w mt-8" type="button">Сбросить цветокоррекцию</button>
+            <button id="btnResetColor" class="btn full-w mt-8" type="button" data-i18n="btn_reset_color">Сбросить цветокоррекцию</button>
           </div>
         </div>
 
@@ -272,78 +273,78 @@
           <div class="pane-scroll">
             <div class="card stack-gap">
               <div class="row-between">
-                <span>ИИ-вырезка</span>
-                <span id="bgAiStatus" class="status-pill status-warn" role="status">По запросу</span>
+                <span data-i18n="lbl_bg_ai">ИИ-вырезка</span>
+                <span id="bgAiStatus" class="status-pill status-warn" role="status" data-i18n="ai_idle">По запросу</span>
               </div>
               <div class="row-between">
-                <label for="bgModeSelect">Режим фона</label>
+                <label for="bgModeSelect" data-i18n="lbl_bg_mode">Режим фона</label>
                 <select id="bgModeSelect" class="select-ctrl">
-                  <option value="none">Выкл</option>
-                  <option value="blur">Размытие фона (Боке)</option>
-                  <option value="image">Своё фото на фон</option>
+                  <option value="none" data-i18n="bg_mode_none">Выкл</option>
+                  <option value="blur" data-i18n="bg_mode_blur">Размытие фона (Боке)</option>
+                  <option value="image" data-i18n="bg_mode_image">Своё фото / GIF на фон</option>
                 </select>
               </div>
               <input id="bgFileInput" type="file" accept="image/*,.gif" multiple class="hidden" />
               <div class="row-2" style="margin-bottom:0;">
                 <button id="btnBgUpload" class="btn btn-primary grow" type="button">
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                  <span>Добавить фото / GIF</span>
+                  <span data-i18n="btn_bg_upload">Добавить фото / GIF</span>
                 </button>
-                <button id="btnBgFolder" class="btn btn-icon" type="button" title="Открыть папку backgrounds" aria-label="Открыть папку с фонами">
+                <button id="btnBgFolder" class="btn btn-icon" type="button" title="Открыть папку backgrounds" aria-label="Открыть папку с фонами" data-i18n-title="title_bg_folder" data-i18n-aria="aria_bg_folder">
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
                 </button>
-                <button id="btnBgRefresh" class="btn btn-icon" type="button" title="Обновить галерею фонов" aria-label="Обновить галерею фонов">
+                <button id="btnBgRefresh" class="btn btn-icon" type="button" title="Обновить галерею фонов" aria-label="Обновить галерею фонов" data-i18n-title="title_bg_refresh" data-i18n-aria="title_bg_refresh">
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
                 </button>
               </div>
             </div>
 
-            <div class="section-title">Галерея фонов (или перетащите фото)</div>
+            <div class="section-title" data-i18n="sec_bg_gallery">Галерея фонов (или перетащите фото)</div>
             <div id="bgGallery" class="bg-gallery"></div>
 
             <div class="hsep"></div>
-            <div class="section-title">Настройки вырезки</div>
+            <div class="section-title" data-i18n="sec_bg_cutout">Настройки вырезки</div>
             <div class="card stack-gap">
               <div class="row-between">
-                <label for="bgCutoutSelect">Способ</label>
+                <label for="bgCutoutSelect" data-i18n="lbl_bg_cutout">Способ</label>
                 <select id="bgCutoutSelect" class="select-ctrl">
-                  <option value="ai">ИИ-вырезка (Авто)</option>
-                  <option value="ref">Эталон комнаты</option>
-                  <option value="chroma">Хромакей</option>
+                  <option value="ai" data-i18n="bg_cutout_ai">ИИ-вырезка (Авто)</option>
+                  <option value="ref" data-i18n="bg_cutout_ref">Эталон комнаты</option>
+                  <option value="chroma" data-i18n="bg_cutout_chroma">Хромакей</option>
                 </select>
               </div>
               <div id="bgRefRow" class="hidden">
                 <button id="btnCaptureRefBg" class="btn full-w" type="button">
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-                  <span>Запомнить пустой фон (3 сек)</span>
+                  <span data-i18n="btn_capture_ref">Запомнить пустой фон (3 сек)</span>
                 </button>
-                <div class="sub-tip">Выйдите из кадра на 3 секунды — камера запомнит комнату без вас.</div>
+                <div class="sub-tip" data-i18n="bg_ref_tip">Выйдите из кадра на 3 секунды — камера запомнит комнату без вас.</div>
               </div>
               <div id="bgChromaRow" class="row-between hidden">
                 <label class="color-chip">
-                  <span>Цвет ключа</span>
+                  <span data-i18n="lbl_chroma_color">Цвет ключа</span>
                   <input id="bgChromaColor" type="color" value="#00b140" />
                 </label>
                 <button id="btnPickChroma" class="btn" type="button">
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>
-                  <span>Пипетка</span>
+                  <span data-i18n="btn_eyedrop">Пипетка</span>
                 </button>
               </div>
               <div id="slidersBg" class="sliders-stack"></div>
               <div class="row-between">
-                <label for="bgFitSelect">Масштаб фото</label>
+                <label for="bgFitSelect" data-i18n="lbl_bg_fit">Масштаб фото</label>
                 <select id="bgFitSelect" class="select-ctrl">
-                  <option value="cover">Заполнить (Cover)</option>
-                  <option value="contain">Вместить (Contain)</option>
+                  <option value="cover" data-i18n="bg_fit_cover">Заполнить (Cover)</option>
+                  <option value="contain" data-i18n="bg_fit_contain">Вместить (Contain)</option>
                 </select>
               </div>
               <label class="chk-label">
                 <input id="chkBgFlipH" type="checkbox" />
-                <span>Зеркалить фото фона</span>
+                <span data-i18n="chk_bg_flip_h">Зеркалить фото фона</span>
               </label>
               <label class="chk-label">
                 <input id="chkBgApplyFilter" type="checkbox" checked />
-                <span>Применять фильтры к фону</span>
+                <span data-i18n="chk_bg_apply_filter">Применять фильтры к фону</span>
               </label>
             </div>
           </div>
@@ -352,21 +353,21 @@
         <!-- TAB: FX -->
         <div id="tab-fx" class="tab-pane" role="tabpanel">
           <div class="pane-scroll">
-            <div class="section-title">NVIDIA DLSS и RTX AI</div>
+            <div class="section-title" data-i18n="sec_dlss">NVIDIA DLSS и RTX AI</div>
             <div class="card stack-gap">
               <div class="row-between">
                 <b id="dlssGpuName">NVIDIA RTX</b>
-                <span id="dlssStatusPill" class="status-pill status-warn" role="status">Выкл</span>
+                <span id="dlssStatusPill" class="status-pill status-warn" role="status" data-i18n="dlss_off">Выкл</span>
               </div>
               <div class="row-between">
-                <label for="dlssModeSelect">Режим DLSS</label>
+                <label for="dlssModeSelect" data-i18n="lbl_dlss_mode">Режим DLSS</label>
                 <select id="dlssModeSelect" class="select-ctrl">
-                  <option value="off">Выкл</option>
-                  <option value="dlaa">DLAA 1× (AI сглаживание)</option>
-                  <option value="upscale2x">DLSS 2× HD (1280×960)</option>
+                  <option value="off" data-i18n="dlss_opt_off">Выкл</option>
+                  <option value="dlaa" data-i18n="dlss_opt_dlaa">DLAA 1× (AI сглаживание)</option>
+                  <option value="upscale2x" data-i18n="dlss_opt_2x">DLSS 2× HD (1280×960)</option>
                 </select>
               </div>
-              <div id="dlssNote" class="muted-text" style="font-size: 11px;">
+              <div id="dlssNote" class="muted-text" style="font-size: 11px;" data-i18n-html="dlss_note_default">
                 Используется официальный подписанный модуль <b>nvngx_dlss.dll</b> через системный драйвер <b>_nvngx.dll</b>.
               </div>
               <div class="hsep" style="margin: 2px 0;"></div>
@@ -374,101 +375,112 @@
               <div id="slidersNeural" class="sliders-stack"></div>
             </div>
 
-            <div class="section-title">Детализация и оптика</div>
+            <div class="section-title" data-i18n="sec_optics">Детализация и оптика</div>
             <div id="slidersOptics" class="sliders-stack"></div>
 
             <div class="hsep"></div>
-            <div class="section-title">Стилизация и ретро</div>
+            <div class="section-title" data-i18n="sec_stylize">Стилизация и ретро</div>
             <div id="slidersStylize" class="sliders-stack"></div>
 
             <div class="hsep"></div>
-            <div class="section-title">Дополнительно</div>
+            <div class="section-title" data-i18n="sec_extra">Дополнительно</div>
             <div class="card">
               <label class="chk-label">
                 <input id="chkInvert" type="checkbox" />
-                <span>Инверсия цветов (Негатив)</span>
+                <span data-i18n="chk_invert">Инверсия цветов (Негатив)</span>
               </label>
             </div>
 
-            <button id="btnResetFX" class="btn full-w mt-8" type="button">Сбросить эффекты</button>
+            <button id="btnResetFX" class="btn full-w mt-8" type="button" data-i18n="btn_reset_fx">Сбросить эффекты</button>
           </div>
         </div>
 
         <!-- TAB: CAMERA & STUDIO -->
         <div id="tab-camera" class="tab-pane" role="tabpanel">
           <div class="pane-scroll">
-            <div class="section-title">Нативная виртуальная камера (без OBS)</div>
+            <div class="section-title" data-i18n="sec_lang">Язык интерфейса</div>
+            <div class="card">
+              <div class="row-between">
+                <label for="langSelect" data-i18n="lbl_lang">Язык / Language</label>
+                <select id="langSelect" class="select-ctrl">
+                  <option value="ru">Русский</option>
+                  <option value="en">English</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="section-title" data-i18n="sec_vcam">Нативная виртуальная камера (без OBS)</div>
             <div class="card stack-gap">
               <div class="row-between">
-                <span>Статус камеры</span>
-                <span id="vcamRegStatus" class="status-pill status-warn" role="status">Проверка...</span>
+                <span data-i18n="lbl_vcam_status">Статус камеры</span>
+                <span id="vcamRegStatus" class="status-pill status-warn" role="status" data-i18n="vcam_checking">Проверка...</span>
               </div>
-              <div class="muted-text">
+              <div class="muted-text" data-i18n-html="vcam_desc">
                 Имя в Windows: <b>PS3 Eye Color Studio</b><br />
                 Выберите её в Discord, Telegram, Zoom, Chrome/Edge или играх — <b>OBS Studio не нужен</b>.
               </div>
               <label class="chk-label">
                 <input id="chkVcamAuto" type="checkbox" checked />
-                <span>Автозапуск виртуальной камеры</span>
+                <span data-i18n="chk_vcam_auto">Автозапуск виртуальной камеры</span>
               </label>
-              <button id="btnVcamInstallSys" class="btn btn-primary full-w" type="button">Установить для всех приложений (UAC)</button>
+              <button id="btnVcamInstallSys" class="btn btn-primary full-w" type="button" data-i18n="btn_vcam_install">Установить для всех приложений (UAC)</button>
               <div class="row-2" style="margin-bottom:0;">
-                <button id="btnVcamRefresh" class="btn grow" type="button">Обновить</button>
-                <button id="btnVcamUninstall" class="btn grow" type="button">Удалить камеру</button>
+                <button id="btnVcamRefresh" class="btn grow" type="button" data-i18n="btn_refresh">Обновить</button>
+                <button id="btnVcamUninstall" class="btn grow" type="button" data-i18n="btn_vcam_uninstall">Удалить камеру</button>
               </div>
             </div>
 
-            <div class="section-title">Студийные оверлеи (только превью)</div>
+            <div class="section-title" data-i18n="sec_overlays">Студийные оверлеи (только превью)</div>
             <div class="card stack-gap">
               <div class="row-between">
-                <label for="overlaySelect">Сетка кадра</label>
+                <label for="overlaySelect" data-i18n="lbl_grid">Сетка кадра</label>
                 <select id="overlaySelect" class="select-ctrl">
-                  <option value="none">Выкл</option>
-                  <option value="thirds">Правило третей</option>
-                  <option value="golden">Золотое сечение</option>
-                  <option value="crosshair">Перекрестие</option>
-                  <option value="cinema">Рамка 16:9 кино</option>
+                  <option value="none" data-i18n="grid_none">Выкл</option>
+                  <option value="thirds" data-i18n="grid_thirds">Правило третей</option>
+                  <option value="golden" data-i18n="grid_golden">Золотое сечение</option>
+                  <option value="crosshair" data-i18n="grid_crosshair">Перекрестие</option>
+                  <option value="cinema" data-i18n="grid_cinema">Рамка 16:9 кино</option>
                 </select>
               </div>
               <label class="chk-label">
                 <input id="chkFocus" type="checkbox" />
-                <span>Focus Peaking (подсветка резкости)</span>
+                <span data-i18n="chk_focus">Focus Peaking (подсветка резкости)</span>
               </label>
               <label class="chk-label">
                 <input id="chkZebra" type="checkbox" />
-                <span>Зебра пересветов (&gt; 96%)</span>
+                <span data-i18n-html="chk_zebra">Зебра пересветов (&gt; 96%)</span>
               </label>
               <label class="chk-label">
                 <input id="chkHud" type="checkbox" checked />
-                <span>Показывать HUD (FPS, разрешение, пресет)</span>
+                <span data-i18n="chk_hud">Показывать HUD (FPS, разрешение, пресет)</span>
               </label>
             </div>
 
-            <div class="section-title">Объектив PlayStation Eye</div>
-            <div class="card muted-text">
+            <div class="section-title" data-i18n="sec_lens">Объектив PlayStation Eye</div>
+            <div class="card muted-text" data-i18n-html="lens_desc">
               Поверните кольцо вокруг объектива камеры:<br />
               • <b class="blue-dot">Синяя точка (56°)</b> — портрет / веб-камера<br />
               • <b class="red-dot">Красная точка (75°)</b> — широкий угол<br />
               <span class="sub-tip">Включите <b>Focus Peaking</b> выше, чтобы точно проверить резкость.</span>
             </div>
 
-            <div class="section-title">Горячие клавиши</div>
+            <div class="section-title" data-i18n="sec_hotkeys">Горячие клавиши</div>
             <div class="card muted-text hk-grid">
-              <span class="hk-key">V</span><span>Нативная вирт. камера</span>
-              <span class="hk-key">Space / F12</span><span>Снимок PNG</span>
-              <span class="hk-key">B</span><span>Коллаж 2×2 (Photo Booth)</span>
-              <span class="hk-key">R</span><span>Запись видео WebM</span>
-              <span class="hk-key">C</span><span>Шторка «До / После»</span>
-              <span class="hk-key">F</span><span>Пауза кадра</span>
-              <span class="hk-key">M</span><span>Зеркало H</span>
-              <span class="hk-key">I</span><span>Пипетка</span>
-              <span class="hk-key">0</span><span>Сброс всех настроек</span>
-              <span class="hk-key">Esc</span><span>Закрыть диалог / пипетку</span>
-              <span class="hk-key">2× клик</span><span>Сброс ползунка</span>
+              <span class="hk-key">V</span><span data-i18n="hk_v">Нативная вирт. камера</span>
+              <span class="hk-key">Space / F12</span><span data-i18n="hk_space">Снимок PNG</span>
+              <span class="hk-key">B</span><span data-i18n="hk_b">Коллаж 2×2 (Photo Booth)</span>
+              <span class="hk-key">R</span><span data-i18n="hk_r">Запись видео WebM</span>
+              <span class="hk-key">C</span><span data-i18n="hk_c">Шторка «До / После»</span>
+              <span class="hk-key">F</span><span data-i18n="hk_f">Пауза кадра</span>
+              <span class="hk-key">M</span><span data-i18n="hk_m">Зеркало H</span>
+              <span class="hk-key">I</span><span data-i18n="hk_i">Пипетка</span>
+              <span class="hk-key">0</span><span data-i18n="hk_0">Сброс всех настроек</span>
+              <span class="hk-key">Esc</span><span data-i18n="hk_esc">Закрыть диалог / пипетку</span>
+              <span class="hk-key" data-i18n="hk_dbl_k">2× клик</span><span data-i18n="hk_dbl">Сброс ползунка</span>
             </div>
 
-            <div class="section-title">Состояние драйвера</div>
-            <div id="driverInfo" class="card muted-text">
+            <div class="section-title" data-i18n="sec_driver">Состояние драйвера</div>
+            <div id="driverInfo" class="card muted-text" data-i18n-html="driver_info">
               Движок: Rust Native (ps_eye_studio.exe, Axum/Tokio + Wry)<br />
               Захват: Нативный Rust DirectShow (PS3 Eye Universal)<br />
               DLSS: Нативный Rust D3D12 (_nvngx.dll / nvngx_dlss.dll)<br />
@@ -484,15 +496,16 @@
   <!-- Save Preset Modal -->
   <div id="saveModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
     <div class="modal-card">
-      <div id="saveModalTitle" class="modal-title">Сохранить пресет</div>
-      <input id="presetNameInput" class="text-input" type="text" placeholder="Например: Ночной неон" maxlength="32" aria-label="Название пресета" />
+      <div id="saveModalTitle" class="modal-title" data-i18n="modal_save_title">Сохранить пресет</div>
+      <input id="presetNameInput" class="text-input" type="text" placeholder="Например: Ночной неон" maxlength="32" aria-label="Название пресета" data-i18n-placeholder="modal_save_ph" data-i18n-aria="aria_preset_name" />
       <div class="modal-actions">
-        <button id="modalCancel" class="btn" type="button">Отмена</button>
-        <button id="modalConfirm" class="btn btn-primary" type="button">Сохранить</button>
+        <button id="modalCancel" class="btn" type="button" data-i18n="btn_cancel">Отмена</button>
+        <button id="modalConfirm" class="btn btn-primary" type="button" data-i18n="btn_save">Сохранить</button>
       </div>
     </div>
   </div>
 
+  <script src="/i18n.js"></script>
   <script src="/segmenter.js"></script>
   <script src="/shaders.js"></script>
   <script src="/app.js"></script>
