@@ -15,6 +15,8 @@ use std::time::Duration;
 use tao::dpi::LogicalSize;
 use tao::event::{Event, WindowEvent};
 use tao::event_loop::{ControlFlow, EventLoopBuilder};
+#[cfg(target_os = "windows")]
+use tao::platform::windows::WindowBuilderExtWindows;
 use tao::window::WindowBuilder;
 use windows::core::PCWSTR;
 use windows::Win32::Foundation::{CloseHandle, GetLastError, ERROR_ALREADY_EXISTS};
@@ -136,22 +138,27 @@ fn main() {
     }
     let url = format!("http://127.0.0.1:{port}/");
 
-    let window_icon = image::load_from_memory(include_bytes!("../assets/app_icon.png"))
-        .ok()
-        .and_then(|img| {
-            let rgba = img.to_rgba8();
-            let (w, h) = rgba.dimensions();
-            tao::window::Icon::from_rgba(rgba.into_raw(), w, h).ok()
-        });
+    let make_icon = || {
+        image::load_from_memory(include_bytes!("../assets/app_icon.png"))
+            .ok()
+            .and_then(|img| {
+                let rgba = img.to_rgba8();
+                let (w, h) = rgba.dimensions();
+                tao::window::Icon::from_rgba(rgba.into_raw(), w, h).ok()
+            })
+    };
 
     let (win_w, win_h) = if smoke_out.is_some() { (1280.0, 760.0) } else { (1380.0, 800.0) };
-    let window = WindowBuilder::new()
+    let mut wb = WindowBuilder::new()
         .with_title("PS3 Eye Color Studio")
-        .with_window_icon(window_icon)
+        .with_window_icon(make_icon())
         .with_inner_size(LogicalSize::new(win_w, win_h))
-        .with_min_inner_size(LogicalSize::new(1100.0, 660.0))
-        .build(&event_loop)
-        .expect("create window");
+        .with_min_inner_size(LogicalSize::new(1100.0, 660.0));
+    #[cfg(target_os = "windows")]
+    {
+        wb = wb.with_taskbar_icon(make_icon());
+    }
+    let window = wb.build(&event_loop).expect("create window");
 
     let mut builder = WebViewBuilder::new()
         .with_url(&url)

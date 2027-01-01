@@ -434,7 +434,14 @@ async fn serve_file_safe(root: &Path, rel: &str) -> Response {
         _ => return (StatusCode::NOT_FOUND, "Not Found").into_response(),
     };
     match tokio::fs::read(&target_canon).await {
-        Ok(data) => ([(header::CONTENT_TYPE, mime_for_path(&target_canon))], data).into_response(),
+        Ok(data) => (
+            [
+                (header::CONTENT_TYPE, mime_for_path(&target_canon)),
+                (header::CACHE_CONTROL, "no-cache"),
+            ],
+            data,
+        )
+            .into_response(),
         Err(_) => (StatusCode::NOT_FOUND, "Not Found").into_response(),
     }
 }
