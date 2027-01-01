@@ -8,7 +8,11 @@
 
 **Нативная студия на Rust для Sony PlayStation Eye: 38 GPU-фильтров WebGL2, фото- и анимированные GIF-фоны с офлайн ИИ-вырезкой, официальный NVIDIA DLSS и собственная виртуальная камера DirectShow — без OBS Studio и без Python.**
 
-[English](#english) · [Русский](#русский)
+[English](#english) · [Русский](#русский) · [Download Windows x64 (v2.0.0)](https://github.com/Cymophane27/Color-studio/releases/latest)
+
+<br />
+
+<img src="assets/screenshots/studio_gradients_ru.png" width="880" alt="PS3 Eye Color Studio — Neon Gradients & Velvet Burgundy UI" />
 
 </div>
 
@@ -17,6 +21,14 @@
 ## English
 
 **PS3 Eye Color Studio** (`ps_eye_studio.exe`) is a 100% native **Rust** desktop studio designed for the **Sony PlayStation Eye** camera (`PS3 Eye Universal` DirectShow driver). It combines a velvet-burgundy & moss-olive interface with real-time **WebGL2** color grading, custom static photo and animated GIF backgrounds with offline AI segmentation, official **NVIDIA DLSS** (D3D12 + NGX), and a built-in 64-bit DirectShow virtual camera (`PS3 Eye Color Studio`).
+
+### Screenshots
+
+| Sandevistan (7-Clone Neon Trail) | English UI, RGB Histogram & Before/After Split |
+| :---: | :---: |
+| <img src="assets/screenshots/studio_sandevistan_ru.png" width="430" alt="Sandevistan 7-clone neon trail effect" /> | <img src="assets/screenshots/studio_color_en.png" width="430" alt="English UI with RGB histogram and split comparison" /> |
+
+*(Hero image above shows the **Gradient** category with 8 neon duotone filters, dual-dot preset cards, and the redesigned Chromatic Eye icon in the top toolbar.)*
 
 ### Features
 
@@ -119,6 +131,14 @@ native\dlss\nvngx_dlss.dll
 ## Русский
 
 **PS3 Eye Color Studio** (`ps_eye_studio.exe`) — приложение для камеры **Sony PlayStation Eye** (`PS3 Eye Universal` DirectShow), полностью переписанное на **Rust**. Интерфейс выполнен в бархатно-бордовой и мохово-оливковой палитре и объединяет 38 цветовых фильтров **на GPU (WebGL2)** в реальном времени, загрузку своих фотографий и **анимированных GIF на фон** с офлайн ИИ-вырезкой, официальный **NVIDIA DLSS** (D3D12 + NGX) и **собственную нативную 64-битную виртуальную камеру** (`PS3 Eye Color Studio`) — **без OBS Studio и без Python**.
+
+### Скриншоты
+
+| Сандевистан (7 хромо-клонов) | Английский интерфейс, гистограмма RGB и «До / После» |
+| :---: | :---: |
+| <img src="assets/screenshots/studio_sandevistan_ru.png" width="430" alt="Эффект Сандевистан с 7 хромо-клонами" /> | <img src="assets/screenshots/studio_color_en.png" width="430" alt="Английский интерфейс, гистограмма RGB и сравнение До/После" /> |
+
+*(На главном скриншоте вверху показана категория **«Градиент»** с 8 неоновыми дуотон-фильтрами, цветовыми индикаторами на карточках и обновлённой иконкой Chromatic Eye в верхней панели.)*
 
 ### Возможности
 
